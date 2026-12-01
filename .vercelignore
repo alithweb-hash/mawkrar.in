@@ -1,0 +1,11 @@
+wp-content/
+wp-config.php
+wp_database.sql
+main.py
+*.md
+firestore.rules
+firebase.json
+.firebaserc
+.venv/
+.idea/
+.vscode/
