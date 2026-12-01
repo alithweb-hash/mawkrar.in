@@ -9,16 +9,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --navy: #143e61;
-            --deep: #102e45;
-            --teal: #246b6b;
-            --gold: #bd974e;
-            --gold-soft: #e4c98f;
-            --ink: #1c2d38;
-            --muted: #596b76;
-            --paper: #f4f3ed;
-            --bg: #f6f7f7;
-            --border: #dce3e5;
+            --navy: #134e3a;
+            --deep: #0b3326;
+            --teal: #1f7a5c;
+            --gold: #c99e42;
+            --gold-soft: #ebd08b;
+            --ink: #182923;
+            --muted: #52665e;
+            --paper: #f7f4eb;
+            --bg: #f3f7f5;
+            --border: #d5e1dc;
             --danger: #b42318;
             --danger-bg: #fef3f2;
             --success: #166534;
@@ -922,6 +922,47 @@
                     <form id="settingsForm">
                         <div class="panel-card">
                             <div class="panel-card-head">
+                                <h3>الألوان والمظهر الديناميكي للموقع</h3>
+                            </div>
+                            <p style="font-size: 14px; color: var(--muted); margin-bottom: 14px;">
+                                اختر باقة جاهزة بضغطة زر أو خصّص كل لون كما تحب، وسيتم تطبيقه فوراً على الموقع الرئيسي بعد الحفظ:
+                            </p>
+                            <div class="actions-inline" style="margin-bottom: 18px;">
+                                <button type="button" class="btn btn-sm" style="background:#134e3a;border-color:#c99e42;" onclick="applyColorPreset('emerald')">أخضر زمردي + ذهبي</button>
+                                <button type="button" class="btn btn-sm" style="background:#12355b;border-color:#c89d47;" onclick="applyColorPreset('navy')">كحلي ملكي + ذهبي</button>
+                                <button type="button" class="btn btn-sm" style="background:#5b1929;border-color:#c99e42;" onclick="applyColorPreset('burgundy')">عنابي فخم + ذهبي</button>
+                                <button type="button" class="btn btn-sm" style="background:#0f4c81;border-color:#d97706;" onclick="applyColorPreset('slate')">أزرق هندسي + كهرماني</button>
+                            </div>
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="setColorPrimary">اللون الأساسي (العناوين والأزرار)</label>
+                                    <input type="color" id="setColorPrimary" class="form-control" style="height:44px; padding:4px;">
+                                </div>
+                                <div class="form-group">
+                                    <label for="setColorDeep">اللون الداكن (الشريط العلوي والفوتر)</label>
+                                    <input type="color" id="setColorDeep" class="form-control" style="height:44px; padding:4px;">
+                                </div>
+                                <div class="form-group">
+                                    <label for="setColorAccent">اللون الثانوي (الروابط والسنوات)</label>
+                                    <input type="color" id="setColorAccent" class="form-control" style="height:44px; padding:4px;">
+                                </div>
+                                <div class="form-group">
+                                    <label for="setColorGold">اللون الذهبي (الإطارات والخطوط)</label>
+                                    <input type="color" id="setColorGold" class="form-control" style="height:44px; padding:4px;">
+                                </div>
+                                <div class="form-group">
+                                    <label for="setColorPaper">خلفية بطاقات الرؤية والتواصل</label>
+                                    <input type="color" id="setColorPaper" class="form-control" style="height:44px; padding:4px;">
+                                </div>
+                                <div class="form-group">
+                                    <label for="setColorAltBg">خلفية الأقسام المتبادلة</label>
+                                    <input type="color" id="setColorAltBg" class="form-control" style="height:44px; padding:4px;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel-card">
+                            <div class="panel-card-head">
                                 <h3>الهوية والواجهة الرئيسية (Hero)</h3>
                             </div>
                             <div class="form-grid-2">
@@ -952,6 +993,10 @@
                                 <label for="setHeroSubtitle">الفقرة التعريفية في الواجهة</label>
                                 <textarea id="setHeroSubtitle" class="form-control"></textarea>
                             </div>
+                            <div class="form-group">
+                                <label for="setHeroImage">رابط صورة خلفية الواجهة</label>
+                                <input type="url" id="setHeroImage" class="form-control" dir="ltr">
+                            </div>
                             <div class="form-grid-2">
                                 <div class="form-group">
                                     <label for="setHeroPrimaryText">نص الزر الأبيض الرئيسي</label>
@@ -960,6 +1005,40 @@
                                 <div class="form-group">
                                     <label for="setHeroPrimaryLink">رابط الزر الأبيض الرئيسي</label>
                                     <input type="url" id="setHeroPrimaryLink" class="form-control" dir="ltr">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel-card">
+                            <div class="panel-card-head">
+                                <h3>قسم المجلة العلمية (JGEI)</h3>
+                            </div>
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="setJournalCoverTitle">عنوان غلاف المجلة</label>
+                                    <input type="text" id="setJournalCoverTitle" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="setJournalCoverMeta">السطر السفلي للغلاف</label>
+                                    <input type="text" id="setJournalCoverMeta" class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="setJournalTitle">عنوان قسم المجلة</label>
+                                <input type="text" id="setJournalTitle" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="setJournalDesc">وصف المجلة العلمية</label>
+                                <textarea id="setJournalDesc" class="form-control"></textarea>
+                            </div>
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="setJournalUrl">رابط زيارة المجلة</label>
+                                    <input type="url" id="setJournalUrl" class="form-control" dir="ltr">
+                                </div>
+                                <div class="form-group">
+                                    <label for="setJournalAboutUrl">رابط عن المجلة ونطاقها</label>
+                                    <input type="url" id="setJournalAboutUrl" class="form-control" dir="ltr">
                                 </div>
                             </div>
                         </div>
@@ -1240,6 +1319,9 @@
             // Rendering
             function renderAll() {
                 const { news, conferences, publications, settings } = state.data;
+                if (helper.applyThemeColors) {
+                    helper.applyThemeColors(settings);
+                }
 
                 document.getElementById("statNews").textContent = news.length;
                 document.getElementById("statConf").textContent = conferences.length;
@@ -1480,16 +1562,56 @@
                 showToast("تم حفظ المنشور بنجاح");
             });
 
+            const COLOR_PRESETS = {
+                emerald: { primary: "#134e3a", deep: "#0b3326", accent: "#1f7a5c", gold: "#c99e42", paper: "#f7f4eb", altBg: "#f3f7f5" },
+                navy:    { primary: "#12355b", deep: "#0b2239", accent: "#0f766e", gold: "#c89d47", paper: "#f6f4ec", altBg: "#f3f6f8" },
+                burgundy:{ primary: "#5b1929", deep: "#3b0f1a", accent: "#8c2d42", gold: "#c99e42", paper: "#f8f4ef", altBg: "#f7f3f4" },
+                slate:   { primary: "#0f4c81", deep: "#092c4c", accent: "#b45309", gold: "#d97706", paper: "#f6f5f0", altBg: "#f2f5f9" }
+            };
+
+            window.applyColorPreset = function (key) {
+                const p = COLOR_PRESETS[key];
+                if (!p) return;
+                document.getElementById("setColorPrimary").value = p.primary;
+                document.getElementById("setColorDeep").value = p.deep;
+                document.getElementById("setColorAccent").value = p.accent;
+                document.getElementById("setColorGold").value = p.gold;
+                document.getElementById("setColorPaper").value = p.paper;
+                document.getElementById("setColorAltBg").value = p.altBg;
+                helper.applyThemeColors({
+                    colorPrimary: p.primary,
+                    colorDeep: p.deep,
+                    colorAccent: p.accent,
+                    colorGold: p.gold,
+                    colorPaper: p.paper,
+                    colorAltBg: p.altBg
+                });
+                showToast("تمت معاينة الألوان — اضغط «حفظ جميع إعدادات الموقع» لتطبيقها نهائياً");
+            };
+
             // Settings Form
             function populateSettingsForm(s) {
+                document.getElementById("setColorPrimary").value = s.colorPrimary || "#134e3a";
+                document.getElementById("setColorDeep").value = s.colorDeep || "#0b3326";
+                document.getElementById("setColorAccent").value = s.colorAccent || "#1f7a5c";
+                document.getElementById("setColorGold").value = s.colorGold || "#c99e42";
+                document.getElementById("setColorPaper").value = s.colorPaper || "#f7f4eb";
+                document.getElementById("setColorAltBg").value = s.colorAltBg || "#f3f7f5";
                 document.getElementById("setSiteName").value = s.siteName || "";
                 document.getElementById("setSiteTagline").value = s.siteTagline || "";
                 document.getElementById("setTopMeta").value = s.topMeta || "";
                 document.getElementById("setHeroCredit").value = s.heroCredit || "";
                 document.getElementById("setHeroTitle").value = s.heroTitle || "";
                 document.getElementById("setHeroSubtitle").value = s.heroSubtitle || "";
+                document.getElementById("setHeroImage").value = s.heroImage || "";
                 document.getElementById("setHeroPrimaryText").value = s.heroPrimaryText || "";
                 document.getElementById("setHeroPrimaryLink").value = s.heroPrimaryLink || "";
+                document.getElementById("setJournalCoverTitle").value = s.journalCoverTitle || "";
+                document.getElementById("setJournalCoverMeta").value = s.journalCoverMeta || "";
+                document.getElementById("setJournalTitle").value = s.journalTitle || "";
+                document.getElementById("setJournalDesc").value = s.journalDesc || "";
+                document.getElementById("setJournalUrl").value = s.journalUrl || "";
+                document.getElementById("setJournalAboutUrl").value = s.journalAboutUrl || "";
                 document.getElementById("setAboutHeading").value = s.aboutHeading || "";
                 document.getElementById("setAboutP1").value = s.aboutP1 || "";
                 document.getElementById("setAboutP2").value = s.aboutP2 || "";
@@ -1506,14 +1628,27 @@
             document.getElementById("settingsForm").addEventListener("submit", async (e) => {
                 e.preventDefault();
                 await saveSettings({
+                    colorPrimary: document.getElementById("setColorPrimary").value,
+                    colorDeep: document.getElementById("setColorDeep").value,
+                    colorAccent: document.getElementById("setColorAccent").value,
+                    colorGold: document.getElementById("setColorGold").value,
+                    colorPaper: document.getElementById("setColorPaper").value,
+                    colorAltBg: document.getElementById("setColorAltBg").value,
                     siteName: document.getElementById("setSiteName").value.trim(),
                     siteTagline: document.getElementById("setSiteTagline").value.trim(),
                     topMeta: document.getElementById("setTopMeta").value.trim(),
                     heroCredit: document.getElementById("setHeroCredit").value.trim(),
                     heroTitle: document.getElementById("setHeroTitle").value.trim(),
                     heroSubtitle: document.getElementById("setHeroSubtitle").value.trim(),
+                    heroImage: document.getElementById("setHeroImage").value.trim(),
                     heroPrimaryText: document.getElementById("setHeroPrimaryText").value.trim(),
                     heroPrimaryLink: document.getElementById("setHeroPrimaryLink").value.trim(),
+                    journalCoverTitle: document.getElementById("setJournalCoverTitle").value.trim(),
+                    journalCoverMeta: document.getElementById("setJournalCoverMeta").value.trim(),
+                    journalTitle: document.getElementById("setJournalTitle").value.trim(),
+                    journalDesc: document.getElementById("setJournalDesc").value.trim(),
+                    journalUrl: document.getElementById("setJournalUrl").value.trim(),
+                    journalAboutUrl: document.getElementById("setJournalAboutUrl").value.trim(),
                     aboutHeading: document.getElementById("setAboutHeading").value.trim(),
                     aboutP1: document.getElementById("setAboutP1").value.trim(),
                     aboutP2: document.getElementById("setAboutP2").value.trim(),
@@ -1526,7 +1661,7 @@
                     facebookUrl: document.getElementById("setFacebookUrl").value.trim(),
                     publicationsNotice: document.getElementById("setPublicationsNotice").value.trim()
                 });
-                showToast("تم حفظ إعدادات الموقع بنجاح");
+                showToast("تم حفظ إعدادات وألوان الموقع بنجاح");
             });
         })();
     </script>

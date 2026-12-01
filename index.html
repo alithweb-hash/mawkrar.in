@@ -10,22 +10,22 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --navy: #143e61;
-            --deep: #102e45;
-            --teal: #246b6b;
-            --gold: #bd974e;
-            --gold-light: #e6c68b;
-            --gold-soft: #e4c98f;
-            --ink: #1c2d38;
-            --muted: #596b76;
-            --paper: #f4f3ed;
-            --alt-bg: #f6f7f7;
-            --border-nav: #e2e7e8;
-            --border-card: #dce3e5;
-            --border-quick: #dbe3e7;
-            --border-timeline: #d5dfe2;
-            --border-item: #e1e7e9;
-            --border-drop: #e6e9eb;
+            --navy: #134e3a;
+            --deep: #0b3326;
+            --teal: #1f7a5c;
+            --gold: #c99e42;
+            --gold-light: #f2d68d;
+            --gold-soft: #ebd08b;
+            --ink: #182923;
+            --muted: #52665e;
+            --paper: #f7f4eb;
+            --alt-bg: #f3f7f5;
+            --border-nav: #dce6e1;
+            --border-card: #d5e1dc;
+            --border-quick: #d3e0da;
+            --border-timeline: #c8d8d0;
+            --border-item: #dce7e2;
+            --border-drop: #e4ede9;
         }
 
         *, *::before, *::after {
@@ -121,6 +121,7 @@
             text-decoration: underline;
             text-underline-offset: 6px;
             text-decoration-thickness: 1.5px;
+            white-space: nowrap;
         }
 
         .isgs-web .text-link:hover {
@@ -183,11 +184,12 @@
 
         /* 1. Top Utility Bar */
         .topline {
-            background-color: var(--deep);
+            background: linear-gradient(90deg, var(--deep) 0%, var(--navy) 100%);
             color: #ffffff;
             font-size: 12px;
             padding: 10px 0;
             line-height: 1.5;
+            border-bottom: 1px solid rgba(201, 158, 66, 0.36);
         }
 
         .topline .wrap {
@@ -471,7 +473,7 @@
             padding: 85px 0 125px;
             background-color: var(--deep);
             background-image:
-                linear-gradient(270deg, rgba(8, 27, 42, 0.96) 0%, rgba(8, 27, 42, 0.79) 48%, rgba(8, 27, 42, 0.30) 100%),
+                linear-gradient(270deg, rgba(8, 34, 25, 0.94) 0%, rgba(11, 51, 38, 0.78) 48%, rgba(31, 122, 92, 0.28) 100%),
                 url("https://iqsgs.com/wp-content/uploads/2025/07/image2.jpg");
             background-size: cover;
             background-position: center 46%;
@@ -547,15 +549,17 @@
             background: #ffffff;
             border: 1px solid var(--border-quick);
             border-top: 4px solid var(--gold);
+            border-radius: 3px;
             padding: 27px 28px;
-            box-shadow: 0 8px 22px rgba(16, 46, 69, 0.07);
-            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+            box-shadow: 0 10px 26px rgba(11, 34, 57, 0.08);
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
         }
 
         .bga-link:hover {
             border-top-color: var(--teal);
-            transform: translateY(-3px);
-            box-shadow: 0 12px 28px rgba(16, 46, 69, 0.11);
+            background-color: #fbfdfe;
+            transform: translateY(-4px);
+            box-shadow: 0 16px 34px rgba(15, 118, 110, 0.14);
         }
 
         .bga-link strong {
@@ -614,8 +618,17 @@
             flex-direction: column;
             background: #ffffff;
             border: 1px solid var(--border-card);
+            border-top: 3px solid transparent;
+            border-radius: 3px;
             overflow: hidden;
             height: 100%;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-top-color 0.22s ease;
+        }
+
+        .cz_grid_link:hover {
+            transform: translateY(-3px);
+            border-top-color: var(--gold);
+            box-shadow: 0 14px 30px rgba(11, 34, 57, 0.09);
         }
 
         .news-photo {
@@ -714,6 +727,9 @@
         /* ==================== JOURNAL SPOTLIGHT ==================== */
         .section.journal {
             background-color: var(--navy);
+            background-image:
+                radial-gradient(circle at 18% 50%, rgba(255, 255, 255, 0.08), transparent 56%),
+                linear-gradient(135deg, var(--deep) 0%, var(--navy) 62%, var(--teal) 140%);
             color: #ffffff;
         }
 
@@ -725,12 +741,13 @@
         }
 
         .journal-cover {
-            background-color: #f8f7ef;
+            background: linear-gradient(180deg, #faf8f1 0%, #f4efe0 100%);
             color: var(--navy);
             border-inline-start: 10px solid var(--gold);
+            border-radius: 2px;
             min-height: 340px;
             padding: 45px 35px;
-            box-shadow: 12px 12px 0 rgba(255, 255, 255, 0.095);
+            box-shadow: 14px 14px 0 rgba(200, 157, 71, 0.22);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -794,11 +811,20 @@
         .card {
             background: #ffffff;
             border: 1px solid var(--border-card);
+            border-top: 3px solid var(--navy);
+            border-radius: 3px;
             padding: 25px;
             display: flex;
             flex-direction: column;
             gap: 12px;
             height: 100%;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-top-color 0.22s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-top-color: var(--gold);
+            box-shadow: 0 12px 28px rgba(11, 34, 57, 0.08);
         }
 
         .card .tag {
@@ -844,6 +870,8 @@
             background-color: var(--paper);
             padding: 32px;
             border-top: 4px solid var(--teal);
+            border-radius: 3px;
+            box-shadow: 0 8px 24px rgba(18, 53, 91, 0.05);
             height: 100%;
         }
 
@@ -949,7 +977,7 @@
         .backtotop {
             position: fixed;
             bottom: 72px;
-            right: 24px;
+            left: 24px;
             width: 44px;
             height: 44px;
             border-radius: 50%;
@@ -1654,6 +1682,10 @@
                 if (!data) return;
 
                 const s = data.settings || {};
+                if (window.ISGSFirebaseHelper.applyThemeColors) {
+                    window.ISGSFirebaseHelper.applyThemeColors(s);
+                }
+
                 const setText = (sel, val) => {
                     const el = document.querySelector(sel);
                     if (el && val) el.textContent = val;
@@ -1663,19 +1695,35 @@
                 setText('.brand-text strong', s.siteName);
                 setText('.brand-text small', s.siteTagline);
                 setText('.footer-about h3', s.siteName);
+                setText('.bga-copy .eyebrow', s.heroEyebrow);
                 setText('.bga-copy h1', s.heroTitle);
                 setText('.bga-copy p', s.heroSubtitle);
                 setText('.bga-credit', s.heroCredit);
                 setText('#about h2', s.aboutHeading);
+                setText('#journal .journal-content h2', s.journalTitle);
+                setText('#journal .journal-content p', s.journalDesc);
+                setText('#journal .journal-cover strong', s.journalCoverTitle);
+                setText('#journal .journal-cover span', s.journalCoverMeta);
                 setText('#publications .notice', s.publicationsNotice);
                 setText('#membership .prose p', s.membershipText);
                 setText('#contact .prose p', s.contactIntro);
+
+                const heroSection = document.querySelector('.bga-hero');
+                if (heroSection && s.colorDeep) {
+                    const imgUrl = s.heroImage || 'https://iqsgs.com/wp-content/uploads/2025/07/image2.jpg';
+                    heroSection.style.backgroundImage =
+                        `linear-gradient(270deg, rgba(10, 20, 18, 0.92) 0%, rgba(10, 20, 18, 0.72) 48%, rgba(10, 20, 18, 0.25) 100%), url("${imgUrl}")`;
+                }
 
                 const heroBtn = document.querySelector('.bga-copy .button.light');
                 if (heroBtn) {
                     if (s.heroPrimaryText) heroBtn.textContent = s.heroPrimaryText;
                     if (s.heroPrimaryLink) heroBtn.href = s.heroPrimaryLink;
                 }
+
+                const journalBtns = document.querySelectorAll('#journal .actions a');
+                if (journalBtns[0] && s.journalUrl) journalBtns[0].href = s.journalUrl;
+                if (journalBtns[1] && s.journalAboutUrl) journalBtns[1].href = s.journalAboutUrl;
 
                 const aboutPs = document.querySelectorAll('#about .prose p');
                 if (aboutPs[0] && s.aboutP1) aboutPs[0].textContent = s.aboutP1;
