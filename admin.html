@@ -1227,7 +1227,18 @@
                     await fb.auth.signInWithEmailAndPassword(email, pass);
                     showToast("تم تسجيل الدخول بنجاح");
                 } catch (err) {
-                    loginError.textContent = "تعذر تسجيل الدخول: تأكد من البريد الإلكتروني وكلمة المرور في Firebase Authentication.";
+                    const code = (err && err.code) ? err.code : "";
+                    let msg = "تعذر تسجيل الدخول: تأكد من البريد الإلكتروني وكلمة المرور في Firebase Authentication.";
+                    if (code === "auth/unauthorized-domain") {
+                        msg = "هذا النطاق غير مصرح به في Firebase: أضف (" + window.location.hostname + ") في Firebase Console > Authentication > Settings > Authorized domains.";
+                    } else if (code === "auth/invalid-credential" || code === "auth/user-not-found" || code === "auth/wrong-password") {
+                        msg = "البريد الإلكتروني أو كلمة المرور غير صحيحة، أو لم تقم بإنشاء هذا الحساب داخل Firebase > Authentication > Users بعد.";
+                    } else if (code === "auth/too-many-requests") {
+                        msg = "تم حظر المحاولات مؤقتاً لكثرة الإدخالات الخاطئة؛ انتظر بضع دقائق أو أعد تعيين كلمة المرور من Firebase.";
+                    } else if (code === "auth/operation-not-allowed") {
+                        msg = "تسجيل الدخول بالبريد وكلمة المرور غير مفعّل في Firebase > Authentication > Sign-in method.";
+                    }
+                    loginError.textContent = msg + (code ? " [" + code + "]" : "");
                     loginError.style.display = "block";
                 } finally {
                     btn.disabled = false;
